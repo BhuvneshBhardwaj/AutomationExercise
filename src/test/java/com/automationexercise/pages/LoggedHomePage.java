@@ -7,7 +7,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class LoggedHomePage {
 
-    @FindBy(xpath = "//*[@id='header']/div/div/div/div[2]/div/ul/li[10]/a/b")
+    @FindBy(xpath = "//header//a[contains(normalize-space(.), 'Logged in as')]/b")
     private WebElement username;
 
     @FindBy(xpath = "//header/div/div/div/div[2]/div/ul/li[5]/a")

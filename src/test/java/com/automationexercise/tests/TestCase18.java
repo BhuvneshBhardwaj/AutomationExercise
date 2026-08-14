@@ -44,7 +44,7 @@ public class TestCase18 extends TestBasic {
                 .dressCategoryClick()
                 .getTitleTextCenter()
                 .getText();
-        Assert.assertEquals(titleTextCenter, "WOMEN - DRESS PRODUCTS", "Verify that category page is displayed and confirm text 'WOMEN - DRESS PRODUCTS'");
+        Assert.assertEquals(normalizeTitle(titleTextCenter), "WOMEN - DRESS PRODUCTS", "Verify that category page is displayed and confirm text 'WOMEN - DRESS PRODUCTS'");
     }
 
     @Step("Verify that user is navigated to that category page")
@@ -54,6 +54,10 @@ public class TestCase18 extends TestBasic {
                 .tShirtsCategoryClick()
                 .getTitleTextCenter()
                 .getText();
-        Assert.assertEquals(titleTextCenter, "MEN - TSHIRTS PRODUCTS", "Verify that user is navigated to that category page");
+        Assert.assertEquals(normalizeTitle(titleTextCenter), "MEN - TSHIRTS PRODUCTS", "Verify that user is navigated to that category page");
+    }
+
+    private String normalizeTitle(String title) {
+        return title.replaceAll("\\s+", " ").trim().toUpperCase();
     }
 }

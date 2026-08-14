@@ -37,7 +37,6 @@ public class TestCase25 extends TestBasic {
 
     @Step("Verify that page is scrolled up and 'Full-Fledged practice website for Automation Engineers' text is visible on screen")
     private void verifyThatPageIsScrolledUpAndFullFledgedPracticeWebsiteForAutomationEngineersTextIsVisibleOnScreen() throws InterruptedException {
-        Thread.sleep(1000);
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
         boolean fullFledgedTextIsDisplayed = new HomePage(getDriver())
                 .scrollUpButtonClick()
@@ -45,7 +44,7 @@ public class TestCase25 extends TestBasic {
                 .isDisplayed();
         Assert.assertTrue(fullFledgedTextIsDisplayed, "Verify that 'Full-Fledged practice website for Automation Engineers' text is visible on screen");
         double value = (double) js.executeScript("return window.pageYOffset;");
-        Assert.assertTrue(value < 2500, "Verify that page is scrolled up");
+        Assert.assertEquals(value, 0.0, "Verify that page is scrolled up");
         System.out.println(value);
     }
 }

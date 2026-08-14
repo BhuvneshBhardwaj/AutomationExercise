@@ -146,7 +146,9 @@ public class HomePage extends TestBasic {
     }
 
     public HomePage scrollUpButtonClick() {
+        SeleniumHelper.waitForElementToBeClickable(driver, scrollUpButton);
         scrollUpButton.click();
+        SeleniumHelper.waitForPageToScrollToTop(driver);
         return this;
     }
 

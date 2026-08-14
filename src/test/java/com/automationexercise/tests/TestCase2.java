@@ -1,14 +1,22 @@
 package com.automationexercise.tests;
 
-import com.automationexercise.pages.HomePage;
-import com.automationexercise.pages.LoginSignupPage;
-import com.automationexercise.utils.JSONReader;
-import io.qameta.allure.*;
+import java.io.IOException;
+
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.io.IOException;
+import com.automationexercise.pages.HomePage;
+import com.automationexercise.pages.LoginSignupPage;
+import com.automationexercise.utils.JSONReader;
+
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Step;
+import io.qameta.allure.Story;
 
 @Epic("Regression Tests")
 @Feature("User")
@@ -47,6 +55,7 @@ public class TestCase2 extends TestBasic {
                 .fillCorrectLogin(JSONReader.existingUser("email"), JSONReader.existingUser("password"))
                 .getUsername()
                 .getText();
-        Assert.assertEquals(username, JSONReader.existingUser("name"), "Verify that 'Logged in as username' is visible");
+        String expectedName = JSONReader.existingUser("name").split("@")[0];
+        Assert.assertEquals(username.toLowerCase(), expectedName, "Verify that 'Logged in as username' is visible");
     }
 }

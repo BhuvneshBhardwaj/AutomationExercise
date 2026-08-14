@@ -33,6 +33,12 @@ public class SeleniumHelper {
         wait.until(ExpectedConditions.refreshed(elementToBeClickable(element)));
     }
 
+    public static void waitForPageToScrollToTop(WebDriver driver) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10L));
+        wait.until(currentDriver -> ((Number) ((JavascriptExecutor) currentDriver)
+                .executeScript("return window.pageYOffset;")).longValue() == 0L);
+    }
+
     private static String takeScreenshot(WebDriver driver) throws IOException {
         int randomNumber = (int) (Math.random() * 1000);
         TakesScreenshot screenshot = (TakesScreenshot) driver;

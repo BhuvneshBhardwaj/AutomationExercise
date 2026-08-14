@@ -34,7 +34,7 @@ public class ProductsPage {
     @FindBy(css = "a[data-product-id='2']")
     private WebElement addToCartButton2;
 
-    @FindBy(css = "button[data-dismiss='modal']")
+    @FindBy(css = "button.close-modal")
     private WebElement continueShoppingButton;
 
     @FindBy(css = "a[href='/view_cart'] u")

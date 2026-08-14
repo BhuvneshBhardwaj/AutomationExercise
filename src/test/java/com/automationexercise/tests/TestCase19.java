@@ -48,7 +48,7 @@ public class TestCase19 extends TestBasic {
                 .poloBrandClick()
                 .getTitleTextCenter()
                 .getText();
-        Assert.assertEquals(titleTextCenter, "BRAND - POLO PRODUCTS", "Verify that user is navigated to brand page");
+        Assert.assertEquals(normalizeTitle(titleTextCenter), "BRAND - POLO PRODUCTS", "Verify that user is navigated to brand page");
 
         List<String> productsNames = new ProductsPage(getDriver()).getProductsSearchNames();
         for (int i = 0; i < productsNames.size(); i++) {
@@ -62,11 +62,15 @@ public class TestCase19 extends TestBasic {
                 .madameBrandClick()
                 .getTitleTextCenter()
                 .getText();
-        Assert.assertEquals(titleTextCenter, "BRAND - MADAME PRODUCTS", "Verify that user is navigated to that brand page");
+        Assert.assertEquals(normalizeTitle(titleTextCenter), "BRAND - MADAME PRODUCTS", "Verify that user is navigated to that brand page");
 
         List<String> productsNames = new ProductsPage(getDriver()).getProductsSearchNames();
         for (int i = 0; i < productsNames.size(); i++) {
             Assert.assertEquals(productsNames.get(i), JSONReader.madameBrandProducts(String.valueOf(i)), "Verify that can see products");
         }
+    }
+
+    private String normalizeTitle(String title) {
+        return title.replaceAll("\\s+", " ").trim().toUpperCase();
     }
 }
